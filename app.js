@@ -4351,7 +4351,7 @@ void main(){
  }
  else if(part>6.5){leather=.24;}
  vec3 K=normalize(vec3(4.,10.,5.)),rir=normalize(vec3(1.,.43,-.58)),lil=normalize(vec3(-1.,.3,-.43));
- float G=shadow(p,N),fr=pow(1.-max(dot(v,N),0.),2.5);
+ float G=shadow(p,N),fr=pow(sat(1.-dot(v,N)),2.5);
  vec3 cR=mix(rightKey,vec3(1.,.285,.084),.36);
  vec3 cL=mix(leftKey,vec3(.113,.54,1.),.25);
  vec3 lG=rdot(N,rir)*cR+rdot(N,lil)*cL;
@@ -4382,7 +4382,7 @@ void main(){
  float top=rdot(n,vec3(0.,1.,0.));
  float highUp=smoothstep(.68,1.78,p.y);
  float row=smoothstep(.0,23.,p.z);
- float rim=pow(1.-abs(dot(eye,n)),3.);
+ float rim=pow(clamp(1.-abs(dot(eye,n)),0.,1.),3.);
  vec3 A=mix(leftKey,rightKey,smoothstep(-5.,6.,p.x));
  float beam=pow(.5+.5*sin(p.x*.81+p.z*.47+clockTime*1.21),6.);
  float pulse=vClothing.x;

@@ -7,14 +7,14 @@
 </style><link rel="canonical" href="https://vvintt.github.io/prodigy/watch.html"><meta property="og:type" content="website"><meta property="og:title" content="The Prodigy · Видеоверсия"><meta property="og:description" content="Полный концерт Take Me To The Hospital · 3:39"><meta property="og:image" content="https://vvintt.github.io/prodigy/share.jpg?v=585e7352a4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Лазерное шоу The Prodigy над залом"><meta property="og:url" content="https://vvintt.github.io/prodigy/watch.html"><meta name="twitter:card" content="summary_large_image"></head>
 <body><main>
 <header><div><b>THE PRODIGY</b> &nbsp; Take Me To The Hospital</div><a href="./" id="goBack">Войти в зал</a></header>
-<section><video id="screen" playsinline controls poster="share.jpg?v=585e7352a4" preload="metadata" src="concert.mp4?v=1adf281163"></video><p id="loading" hidden>Загрузка концерта…</p></section>
-<footer><a href="cameras.html" id="angles">Смотреть с камер</a> 3:39 <a href="concert.mp4?v=1adf281163">Открыть MP4</a></footer>
+<section><video id="screen" playsinline controls poster="share.jpg?v=585e7352a4" preload="metadata" src="concert.mp4?v=371c26aab7"></video><p id="loading" hidden>Загрузка концерта…</p></section>
+<footer><a href="cameras.html" id="angles">Смотреть с камер</a> 3:39 <a href="concert.mp4?v=371c26aab7">Открыть MP4</a></footer>
 </main>
 <script>
 const movie=document.getElementById('screen'), note=document.getElementById('loading')
 movie.volume=.09
 movie.addEventListener('loadedmetadata',()=>note.hidden=true)
-movie.addEventListener('error',()=>{note.hidden=false;note.innerHTML='<a href="concert.mp4?v=1adf281163">Открыть видео</a>'})
+movie.addEventListener('error',()=>{note.hidden=false;note.innerHTML='<a href="concert.mp4?v=371c26aab7">Открыть видео</a>'})
 const offset=Math.max(0,Math.min(218.85,Number(new URLSearchParams(location.hash.slice(1)).get('t'))||0))
 movie.addEventListener('loadedmetadata',()=>{if(offset)movie.currentTime=offset})
 if(movie.readyState>=1&&offset)movie.currentTime=offset

@@ -4351,7 +4351,7 @@ void main(){
  }
  else if(part>6.5){leather=.24;}
  vec3 K=normalize(vec3(4.,10.,5.)),rir=normalize(vec3(1.,.43,-.58)),lil=normalize(vec3(-1.,.3,-.43));
- float G=shadow(p,N),fr=pow(1.-max(dot(v,N),0.),2.5);
+ float G=shadow(p,N),fr=pow(sat(1.-dot(v,N)),2.5);
  vec3 cR=mix(rightKey,vec3(1.,.285,.084),.36);
  vec3 cL=mix(leftKey,vec3(.113,.54,1.),.25);
  vec3 lG=rdot(N,rir)*cR+rdot(N,lil)*cL;
@@ -4382,7 +4382,7 @@ void main(){
  float top=rdot(n,vec3(0.,1.,0.));
  float highUp=smoothstep(.68,1.78,p.y);
  float row=smoothstep(.0,23.,p.z);
- float rim=pow(1.-abs(dot(eye,n)),3.);
+ float rim=pow(clamp(1.-abs(dot(eye,n)),0.,1.),3.);
  vec3 A=mix(leftKey,rightKey,smoothstep(-5.,6.,p.x));
  float beam=pow(.5+.5*sin(p.x*.81+p.z*.47+clockTime*1.21),6.);
  float pulse=vClothing.x;
@@ -4592,7 +4592,7 @@ void main(){
  vec3 coat=paint*paint;
  float fleck=texture2D(grit,p.xz*vec2(.07,.69)).r;
  vec3 reflection=reflect(-v,n);
- float edge=pow(1.-abs(dot(n,v)),3.);
+ float edge=pow(clamp(1.-abs(dot(n,v)),0.,1.),3.);
  float sky=rdot(n,normalize(vec3(-.29,.9,-.39)));
  float show=rdot(n,normalize(vec3(.48,-.36,-.76)));
  float strip=pow(max(0.,reflection.y*.66-reflection.z*.71),36.);
@@ -4624,7 +4624,7 @@ void main(){
  vec3 light=vec3(.155,.18,.2)+ice*(.32+.81*lit)*(.71+.29*n.y);
  light+=acid*(.08+wall*.7)*exp(-abs(p.y-.28)*2.3)+spill;
  vec3 col=a*a*light*f;
- float rough=pow(1.-abs(dot(v,n)),3.);
+ float rough=pow(clamp(1.-abs(dot(v,n)),0.,1.),3.);
  col+=(rough*.083+.016)*k*light;
  vec3 reflected=reflect(-v,n);
  float spec=pow(rdot(reflected,normalize(vec3(0.,.88,-.57))),14.);
@@ -4694,7 +4694,7 @@ void main(){
    vec3 rim=rigHue(p.x);
    float top=rdot(n,normalize(vec3(-.27,.9,.45)));
    float front=rdot(n,normalize(vec3(.3,.11,.91)));
-   float edge=pow(1.-abs(dot(n,eye)),3.);
+   float edge=pow(clamp(1.-abs(dot(n,eye)),0.,1.),3.);
    vec3 ambient=vec3(.19,.221,.249)+top*vec3(.77,.845,.893)+vec3(.39,.334,.293)*front;
    ambient+=hall*(.65+hit)*rim*rdot(n,normalize(vec3(.48,.58,-.74)));
    vec3 c=dye*dye*ambient;
