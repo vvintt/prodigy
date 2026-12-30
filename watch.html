@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>The Prodigy — Take Me To The Hospital · Концерт</title>
+<meta name="theme-color" content="#060907"><link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060907;color:#f7faf0;font:15px/1.45 system-ui,sans-serif}main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:auto;width:min(100%,1500px);position:relative}section{width:100%;position:relative;display:grid;place-items:center}video{display:block;width:100%;max-height:calc(100dvh - 108px);aspect-ratio:16/9;object-fit:contain;background:#000}a{color:#c2ff43;text-decoration:none}header,footer{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 20px;gap:14px}header{font-size:15px}b{color:#c2ff43;letter-spacing:.12em;font-size:12px}a{flex-shrink:0}footer{font-size:13px;color:#afb5a9}p{position:absolute;inset:auto 50% 24%;transform:translateX(50%);width:max-content;background:#171313d9;padding:9px 15px;border-radius:18px;max-width:94%;margin:0}@media(max-height:470px){header,footer{display:none}video{max-height:100dvh}}
+</style><link rel="canonical" href="https://vvintt.github.io/prodigy/watch.html"><meta property="og:type" content="website"><meta property="og:title" content="The Prodigy · Видеоверсия"><meta property="og:description" content="Полный концерт Take Me To The Hospital · 3:39"><meta property="og:image" content="https://vvintt.github.io/prodigy/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Лазерное шоу The Prodigy над залом"><meta property="og:url" content="https://vvintt.github.io/prodigy/watch.html"><meta name="twitter:card" content="summary_large_image"></head>
+<body><main>
+<header><div><b>THE PRODIGY</b> &nbsp; Take Me To The Hospital</div><a href="./" id="goBack">Войти в зал</a></header>
+<section><video id="screen" playsinline controls poster="share.jpg" preload="metadata" src="concert.mp4"></video><p id="loading" hidden>Загрузка концерта…</p></section>
+<footer><a href="cameras.html" id="angles">Смотреть с камер</a> 3:39 <a href="concert.mp4">Открыть MP4</a></footer>
+</main>
+<script>
+const movie=document.getElementById('screen'), note=document.getElementById('loading')
+movie.volume=.09
+movie.addEventListener('loadedmetadata',()=>note.hidden=true)
+movie.addEventListener('error',()=>{note.hidden=false;note.innerHTML='<a href="concert.mp4">Открыть видео</a>'})
+const offset=Math.max(0,Math.min(218.85,Number(new URLSearchParams(location.hash.slice(1)).get('t'))||0))
+movie.addEventListener('loadedmetadata',()=>{if(offset)movie.currentTime=offset})
+if(movie.readyState>=1&&offset)movie.currentTime=offset
+document.getElementById('goBack').onclick=e=>{e.currentTarget.href='./'}
+document.getElementById('angles').onclick=e=>{e.currentTarget.href='cameras.html#t='+movie.currentTime.toFixed(2)}
+</script></body></html>
