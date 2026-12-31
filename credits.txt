@@ -2,6 +2,8 @@ Virtual tribute / original digital cast
 
 3D models: https://github.com/makehumancommunity/mpfb2 and https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html (CC0)
 
+Crowd recordings: https://mixkit.co (Sound Effects Free License), mixed and layered for this scene
+
 The MIT License
 
 Copyright © 2010-2025 three.js authors

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>The Prodigy · Войти в зал от первого лица</title>
-<meta name="theme-color" content="#080a09">
-<meta name="description" content="Take Me To The Hospital. Зайди на 3D-концерт от первого лица, пройди сквозь толпу и поднимись на сцену. Объёмный звук для наушников.">
-<link rel="canonical" href="https://vvintt.github.io/prodigy/"><meta property="og:type" content="website"><meta property="og:title" content="The Prodigy · Концерт от первого лица"><meta property="og:description" content="Зайди на концерт, проберись через толпу к сцене. Take Me To The Hospital · 3D-звук в наушниках."><meta property="og:image" content="https://vvintt.github.io/prodigy/floor-share.jpg?v=845bd4eb39"><meta property="og:image:width" content="1360"><meta property="og:image:height" content="765"><meta property="og:image:alt" content="Лазерное шоу The Prodigy над залом"><meta property="og:url" content="https://vvintt.github.io/prodigy/"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="mark.svg?v=e5215c2133"><link rel="stylesheet" href="floor.css?v=1d8c981a2d"><link rel="preload" href="floor.js?v=37c8d8bcde" as="script"><link rel="preload" href="anton.ttf?v=052032168c" as="font" type="font/ttf" crossorigin>
+<meta name="theme-color" content="#090606">
+<meta name="description" content="Take Me To The Hospital. Концерт от первого лица: самолёт над сценой, вся группа, живая толпа и объёмный звук для наушников.">
+<link rel="canonical" href="https://vvintt.github.io/prodigy/"><meta property="og:type" content="website"><meta property="og:title" content="The Prodigy · Концерт от первого лица"><meta property="og:description" content="Самолёт над сценой, вся группа и живая толпа. Проберись к сцене и дерись хоть с музыкантами. 3D-звук в наушниках."><meta property="og:image" content="https://vvintt.github.io/prodigy/floor-share.jpg?v=1e560c4a24"><meta property="og:image:width" content="1360"><meta property="og:image:height" content="765"><meta property="og:image:alt" content="Лазерное шоу The Prodigy над залом"><meta property="og:url" content="https://vvintt.github.io/prodigy/"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="mark.svg?v=0dcd244295"><link rel="stylesheet" href="floor.css?v=6fe827756f"><link rel="preload" href="floor.js?v=ecd3983821" as="script"><link rel="preload" href="cast.bin?v=deeb7b15e9" as="fetch" crossorigin><link rel="preload" href="anton.ttf?v=052032168c" as="font" type="font/ttf" crossorigin>
 <noscript><meta http-equiv="refresh" content="0; url=watch.html"></noscript></head>
 <body data-mode="arrival">
 <svg class="library" xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>
@@ -32,8 +32,7 @@
 <symbol id="hand" viewBox="0 0 24 24"><path d="m5 11-2-3a1.4 1.4 0 0 0-2 1l4 8q2 5 7 5c5 0 8-3 8-9l.2-7a1.55 1.55 0 0 0-3.1 0l-.2 5.3-.25-8a1.53 1.53 0 0 0-3.05 0l.1 8-.9-9a1.6 1.6 0 0 0-3.1.2l.4 9L8.6 4a1.51 1.51 0 0 0-3 .4L7 13z"/></symbol>
 </defs></svg>
 <main id="world">
- <audio id="song" hidden preload="auto" playsinline></audio>
- <img id="still" alt="" src="gate.jpg?v=e031040264">
+ <img id="still" alt="" src="gate.jpg?v=fc759536ff">
  <canvas id="scene" aria-label="Концертный зал от первого лица"></canvas>
  <div id="shade"></div><div id="alarm"></div><div id="fade"></div>
  <header>
@@ -59,11 +58,13 @@
       <button type="button" role="radio" data-speech="subs">Субтитры</button>
       <button type="button" role="radio" data-speech="orig">Английский</button>
     </div>
+    <label class="loud"><span>Громкость</span><input id="vol0" type="range" min="0" max="100" value="18" aria-label="Громкость"><output id="vol0Out">18%</output></label>
    </div>
    <div class="help">
     <div class="desk"><kbd>W A S D</kbd> Идти <kbd>Shift</kbd> Бег <kbd>Пробел</kbd> Прыжок <kbd>ЛКМ</kbd> Удар <kbd>ПКМ</kbd> Блок</div>
     <div class="pocket">Слева — ходьба, справа — обзор</div>
-    <p><svg><use href="#head"/></svg>Объёмный звук в наушниках</p>
+    <p>Драться можно со всеми: с охраной, зрителями и музыкантами</p>
+    <p><svg><use href="#head"/></svg>Объёмный звук — надень наушники</p>
     <small>Трибьют · Есть вспышки &nbsp; · &nbsp; <a id="videoAlt" href="watch.html">Видеоверсия ↗</a></small>
    </div>
  </section>
@@ -73,7 +74,7 @@
    <div id="status" hidden><b id="statusName"></b><span id="statusValue"></span></div>
    <div id="prompt" hidden></div>
    <div id="cue" hidden></div>
-   <div id="vitals" hidden><b>Силы</b><i><em></em></i></div>
+   <div id="bout" hidden><div id="vitals"><b>Ты</b><i><em></em></i></div><div id="foe" hidden><i><em></em></i><b id="foeName"></b></div></div>
    <div id="deck">
      <div id="joy" aria-label="Двигаться"><i></i></div>
      <button id="dash" title="Включить бег" aria-label="Бег" aria-pressed="false"><svg><use href="#foot"/></svg></button>
@@ -90,23 +91,23 @@
      <div id="pane">
        <div id="mapCard">
          <canvas id="plan" width="540" height="496" aria-label="Схема зала с расположением сцены, лестниц, охраны и игрока"></canvas>
-         <p id="instruction">Пройди через зал к сцене. У ограды можно перелезть, дальше есть лестницы по краям. За барьером тебя может задержать охрана: от неё можно убежать или отбиться. Музыканты только защищаются.</p>
+         <p id="instruction">Проберись через толпу к сцене: у ограды можно перелезть, по краям есть лестницы. Драться можно со всеми. Охрана, зрители и музыканты дают сдачи, вдвоём они сильнее. Каждый третий удар подряд — сильный. Пока музыкант дерётся, его партия молчит.</p>
          <div class="buttons desk"><span>Ходьба <kbd>W A S D</kbd></span><span>Бег <kbd>Shift</kbd></span><span>Прыжок и ограда <kbd>Пробел</kbd></span><span>Руки вверх <kbd>R</kbd></span><span>Обзор <kbd>Мышь</kbd></span><span>Пауза <kbd>Esc</kbd></span><span>Приблизить <kbd>Q</kbd></span><span>Экран <kbd>F</kbd></span><span>Удар <kbd>ЛКМ</kbd> <kbd>C</kbd></span><span>Блок <kbd>ПКМ</kbd> <kbd>V</kbd></span></div>
          <div class="buttons pocket">Левый стик — ходьба. Веди справа для обзора. Кнопка со стрелкой — прыжок и перелезание. Значок бегущего человека включает бег. Кулак — удар, щит — блок.</div>
        </div>
        <div id="settings">
-         <label>Громкость <output id="volOut">9%</output><input id="vol" type="range" min="0" max="100" value="9"></label>
+         <label>Громкость <output id="volOut">18%</output><input id="vol" type="range" min="0" max="100" value="18"></label>
          <label>Толпа и голоса <output id="fansOut">81%</output><input id="fans" type="range" min="0" max="100" value="81"></label>
          <label>3D-звук в наушниках<input id="hrtf" type="checkbox" role="switch" checked></label>
          <label>Речь в зале <select id="speech"><option value="dub">Перевод голосом</option><option value="subs">Субтитры</option><option value="orig">Только английский</option></select></label>
-         <label>Поле зрения <output id="fovOut">94°</output><input id="fov" type="range" min="76" max="108" value="94"></label>
+         <label>Поле зрения <output id="fovOut">84°</output><input id="fov" type="range" min="70" max="104" value="84"></label>
          <label>Чувствительность <output id="sensOut">100%</output><input id="sens" type="range" min="30" max="220" value="100"></label>
          <label>Качество <select id="quality"><option value="auto">Авто</option><option value="eco">Экономное</option><option value="normal">Стандарт</option><option value="high">Высокое</option></select></label>
          <label>Мягкий свет<input id="soft" type="checkbox" role="switch"></label>
          <label>Без покачивания камеры<input id="stable" type="checkbox" role="switch"></label>
          <label>Подсказки и указатели<input id="tips" type="checkbox" role="switch" checked></label>
          <button class="plain" id="shareGame" hidden>Поделиться игрой</button>
-         <button class="plain" id="retry" hidden>Начать заново у входа</button>
+         <button class="plain" id="retry" hidden>Начать заново</button>
          <a class="plain" href="cameras.html">Перейти к камерам</a>
        </div>
      </div>
@@ -115,19 +116,19 @@
  </div>
  <section id="over" hidden>
    <span>ВХОД 03 &nbsp; / &nbsp; ОХРАНА</span>
-   <h2>Браслет снят</h2><p id="reason"></p><b id="record"></b>
+   <h2 id="verdict">Браслет снят</h2><p id="reason"></p><b id="record"></b>
    <div class="actions"><button id="again" class="primary">Войти снова<svg><use href="#arrow"/></svg></button><a class="outline" href="cameras.html">К камерам</a></div>
  </section>
  <div id="toast" aria-live="polite" hidden></div>
  <div id="fail" role="alert" hidden><h2>Зал не загрузился</h2><p id="why">Для игры нужен WebGL 2.</p><button class="primary" id="reload">Попробовать снова</button><a href="watch.html" class="outline">Смотреть видео</a></div>
 </main>
 <noscript>Для игры нужен JavaScript. <a href="watch.html">Смотреть видео</a></noscript>
-<script defer src="floor.js?v=37c8d8bcde"></script>
+<script defer src="floor.js?v=ecd3983821"></script>
 <script id="castPack" type="application/octet-stream" data-url="cast.bin?v=deeb7b15e9"></script>
 <script id="titleFont" type="application/octet-stream" data-url="anton.ttf?v=052032168c"></script>
 <script id="screenFont" type="application/octet-stream" data-url="blackopsone.ttf?v=a51bebbc34"></script>
-<script id="film" type="application/octet-stream" data-url="take-me.mp3?v=94b53133ec"></script>
-<script id="fx" type="application/octet-stream" data-url="people.mp3?v=8b59e09d7e"></script>
-<script id="wash" type="application/octet-stream" data-url="seating.mp3?v=447e10872b"></script>
+<script id="band" type="application/octet-stream" data-url="band.bin?v=433e272f11"></script>
+<script id="fx" type="application/octet-stream" data-url="people.mp3?v=306fb359f1"></script>
+<script id="wash" type="application/octet-stream" data-url="crowd.mp3?v=c4e66436a7"></script>
 </body>
 </html>
