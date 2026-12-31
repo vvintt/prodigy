@@ -61,7 +61,7 @@ kbd{font-family:inherit;font-weight:650;line-height:1.17;border:1px solid #f6f0e
 #hud{pointer-events:none}
 #cue,#status,#prompt,#toast{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,554px);padding:11px 18px}
 #status{top:var(--t);min-height:var(--ct);display:flex;align-items:center;gap:14px;border-color:#ff815963}
-#status b{color:#ffab82;font-weight:650}#status span{font-variant-numeric:tabular-nums}
+#status b{color:#ffab82;font-weight:650}#status span{font-variant-numeric:tabular-nums}#status span:empty{display:none}
 #cue{bottom:var(--bottom);color:#f0ebe8;text-wrap:balance}
 #prompt{bottom:calc(var(--bottom) + 55px);background:var(--fill);color:#fff;font-weight:690}
 #toast{z-index:15;bottom:max(env(safe-area-inset-bottom),8.4vh);font-weight:550;color:var(--white)}
