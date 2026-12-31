@@ -4305,7 +4305,7 @@ attribute vec2 skinId, fraction;
 attribute vec4 offsetScale,action,aspectColor,accent;
 varying vec3 vPos,vN,vAlb;
 #ifdef ACTOR
-varying vec3 original;
+varying vec3 original,waist;
 varying vec2 label;
 #else
 varying vec3 vClothing,shape;
@@ -4341,6 +4341,10 @@ void main(){
  #ifdef ACTOR
     label=vec2(part,action.x);
     original=position;
+    // The same point with the movement of the hips taken away: here the belt is a level line.
+    ivec2 hips=ivec2(3,int(action.x));
+    vec4 hx=texelFetch(rigTex,hips,0),hy=texelFetch(rigTex,hips+ivec2(1,0),0),hz=texelFetch(rigTex,hips+ivec2(2,0),0);
+    waist=(v-vec3(hx.w,hy.w,hz.w))*mat3(hx.x,hy.x,hz.x,hx.y,hy.y,hz.y,hx.z,hy.z,hz.z);
  #else
     float random=action.w;
     // The width of a person and the number of the figure share one value.
@@ -4372,7 +4376,7 @@ void main(){
  vN=N;vAlb=color;
  gl_Position=projectionMatrix*viewMatrix*vec4(vPos,1.);
 }`,N7=Ht+Ou+`
-varying vec3 vPos,vN,vAlb,original;
+varying vec3 vPos,vN,vAlb,original,waist;
 varying vec2 label;
 uniform sampler2D printTex;
 float star(vec2 p,float r){
@@ -4385,7 +4389,7 @@ void main(){
  vec3 p=vPos,N=normalize(vN+.000001);
  if(!gl_FrontFacing)N=-N;
  float id=label.y;vec3 dye=vAlb;
- float part=label.x,leather=.0,emission=0.;
+ float part=label.x,leather=.0,emission=0.,flesh=label.x<.5?1.:0.;
  bool isLead=id<.5,echo=id>.5&&id<1.5,keys=id>1.5&&id<2.5,kit=id>2.5&&id<3.5,wire=id>3.5;
  // The clothes of the 2013/14 shows: Keith in a white vest and red trousers, Maxim in a white vest with black
  // stars and stripes, Liam in an olive army jacket, the drummer in maroon, the guitarist sleeveless in jeans.
@@ -4439,6 +4443,12 @@ void main(){
    }
    if(!echo)dye*=vec3(.95,.87,.82);
    dye*=.88+.23*no;
+   if(isLead||keys||wire){
+     // Cropped hair is denser than its spikes: the scalp under them takes its colour.
+     float line=mix(-.046,.056,smoothstep(.058,.092,pt.z))+.012*(no-.5);
+     float scalp=smoothstep(-.005,.009,pt.y-eyeY-line)*(1.-smoothstep(.0,.006,ax-.079)*step(pt.y-eyeY,.03));
+     dye=mix(dye,isLead?dye*vec3(.72,.60,.50):(keys?vec3(.74,.56,.36):vec3(.19,.125,.085))*(.8+.4*no),scalp*.92);
+   }
    leather=.2;
  }else if(part<1.5){
    dye*=fabric;
@@ -4469,8 +4479,9 @@ void main(){
      dye=mix(dye,vec3(.045,.045,.05),inside);
    }
    if(wire){
-     float bare=smoothstep(.175,.185,abs(original.x));
-     dye=mix(dye,vec3(.74,.55,.45),bare);
+     // The sleeves are cut off: what is left of them is painted and lit as the skin of the arm.
+     flesh=smoothstep(.175,.185,abs(original.x));
+     dye=mix(dye,vec3(.815,.555,.42),flesh);
    }
    float seam=smoothstep(.006,.001,abs(original.y-1.02));
    dye=mix(dye,lemon,.5*seam);
@@ -4482,6 +4493,8 @@ void main(){
    float piping=isLead||echo?smoothstep(.024,.018,side):0.;
    dye=mix(dye,lemon,piping*.95);
    dye*=.8+.36*texture2D(grit,original.xy*1.7).r;leather=.106;
+   // The cloth of a lifted thigh can come through the wide white belt, and a strip of it shows under the vest: both stay white.
+   if(isLead){float strap=smoothstep(.9525,.9545,waist.y)*(1.-smoothstep(1.17,1.2,length((waist.xz-vec2(0.,.0236))/vec2(.19,.141))));dye=mix(dye,vec3(.60,.585,.58)*(.95+.07*no),strap);leather*=1.-strap;}
  }else if(part<3.5){
     vec3 hair=isLead?mix(vec3(.62,.2,.055),vec3(1.5,1.05,.5),smoothstep(.36,.9,dye.r/.65)):echo?vec3(.2,.13,.09):keys?vec3(.74,.57,.36):kit?vec3(.35,.192,.09):vec3(.17,.11,.07);
     if(isLead||echo||keys||wire)dye=vec3(min(1.,dye.r/.65));
@@ -4495,7 +4508,12 @@ void main(){
     dye+=vec3(.56)*smoothstep(.0015,.0005,length(delta-vec2(.002,.002)));
     leather=.22;
  }
- else if(part>6.5){leather=.24;}
+ else if(part>6.5){
+   // The shaft of a boot is stiff: above the ankle it would stick out of a bent trouser leg.
+   if(original.y>.135)discard;
+   leather=.24;
+   if(wire)dye=mix(vec3(.13,.13,.145)*(.8+.4*no),vec3(.83,.82,.79),max(smoothstep(.030,.026,original.y),smoothstep(.172,.180,original.z)*smoothstep(.062,.056,original.y)));
+ }
  vec3 K=normalize(vec3(4.,10.,5.)),rir=normalize(vec3(1.,.43,-.58)),lil=normalize(vec3(-1.,.3,-.43));
  // A fold can turn a normal away from the eye: without abs() the rim light would paint it white.
  float G=shadow(p,N),fr=pow(sat(1.-abs(dot(v,N))),2.5);
@@ -4515,7 +4533,7 @@ void main(){
  float bright=sat(fillGain-1.)*smoothstep(.30,.75,dot(dye,vec3(.34)));
  light/=1.+.6*(fillGain-1.);
  // Bare skin and bleached hair would burn out first.
- vec3 col=dye*dye*(part<.5?mix(vec3(.78),vec3(.56,.475,.42),bright):part>2.5&&part<3.5?vec3(1.-.5*bright):vec3(1.))*light;
+ vec3 col=dye*dye*mix(vec3(part>2.5&&part<3.5?1.-.5*bright:1.),mix(vec3(.78),vec3(.56,.475,.42),bright),flesh)*light;
  vec3 H=reflect(-v,N);
  col+=.51*leather*G*pow(rdot(H,K),31.)*warm;
  col+=(.092+leather*.68)*(pow(rdot(H,rir),14.)*cR+pow(rdot(H,lil),18.)*cL);
